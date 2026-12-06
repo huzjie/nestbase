@@ -1,0 +1,26 @@
+# Situation: the environment kills workers (OOM, expired tokens, flaky network).
+# Goal: crashes cost a handover, never an item.
+
+watchdog:
+  heartbeat_ttl_ms: 45000
+  stuck_turns: 3
+  stuck_grace_beats: 2      # do not call an idle worker stuck
+
+reaper:
+  policy: respawn
+  max_reaps: 96
+  inherit_cursor: true
+
+lifecycle:
+  # a crash-respawn is a continuation, not a new attempt
+  new_attempt_on_respawn: false
+
+budget:
+  ms_limit: 28800000        # 8 hours
+  reserve_ms: 900000        # stop starting work 15 min before the window
+
+expected:
+  items_lost_to_crashes: 0
+  extra_handovers_per_crash: 1
+  note: "if items are lost, the reaper is killing before extracting the
+         handover -- move the handover above the kill in recycle()"

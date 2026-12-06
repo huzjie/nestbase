@@ -1,0 +1,14 @@
+# Small window: recycling must actually work.
+fleet:
+  context_limit: 6000
+  saturated_ratio: 0.90
+  max_attempts: 3
+  heartbeat_ttl_ms: 60000
+  max_sessions: 100
+  seed: 20261206
+
+handover:
+  max_inherited_tokens: 300
+
+expected:
+  recycles: "> 0"

@@ -1,0 +1,27 @@
+# Situation: workers saturate in 2 hours and every recycle costs a handover.
+# Goal: keep results while paying less rent for succession.
+
+fleet:
+  context_limit: 40000        # deliberately small: recycling must work
+  saturated_ratio: 0.90
+  heartbeat_ttl_ms: 60000
+  max_sessions: 60
+
+doctrine:
+  max_attempts: 3
+  escalate_after: 1
+  abort_if_budget_ratio: 0.80
+  rescue_window_ms: 300000
+
+handover:
+  # the successor only needs the actionable tail, not the whole trail
+  include_refs: true
+  truncate_dead_ends: 200
+  # never inherit more than this many tokens of predecessor context
+  max_inherited_tokens: 300
+
+expected:
+  rec_ycles_per_run: "> 0"
+  verified_drop_vs_big_window: "< 25%"
+  note: "if verified drops more than 25%, the task granularity is too coarse
+         for the window -- split items before shrinking the context"

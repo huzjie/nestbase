@@ -1,0 +1,21 @@
+# Situation: a 12-hour unattended window with a hard dollar ceiling.
+# Goal: never exceed the ceiling, and never end with an empty board.
+
+budget:
+  usd_limit: 40.00
+  tokens_limit: 24000000
+  ms_limit: 43200000
+  reserve_ms: 1200000
+
+doctrine:
+  abort_if_budget_ratio: 0.82   # last 18% only admits cheap work
+  rescue_window_ms: 600000      # bank partials 10 min before the close
+  max_attempts: 3
+
+reporting:
+  always_print_binding_axis: true
+  print_abandoned_with_reasons: true
+
+expected:
+  ceiling_breaches: 0
+  tail_work: "cheap items only after 82%"

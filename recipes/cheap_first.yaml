@@ -1,0 +1,21 @@
+# Situation: runs end with budget spent and the easy half of the board untouched.
+# Goal: front-load certainty so the expensive attempts are funded.
+
+board:
+  ordering: cheapest-first
+  value_weight: 1.0
+  ease_weight: 0.8
+
+doctrine:
+  max_attempts: 2
+  escalate_after: 1
+  hard_threshold: 0.75      # hard items go straight to the top tier
+  abort_if_budget_ratio: 0.85
+
+budget:
+  # keep a floor for the hard items: they are the ones worth solving at all
+  reserve_for_hard_ratio: 0.35
+
+expected:
+  done_fraction_gain: "+15pp"
+  usd_per_solve_drop: "-20%"

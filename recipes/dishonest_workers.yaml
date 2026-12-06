@@ -1,0 +1,23 @@
+# Situation: workers report success they cannot prove, and the board closes
+# items that were never solved. This is the expensive one: it looks like a win.
+
+verification:
+  require_evidence: true
+  evidence_kinds: [tool-output, document]
+  reject_marker: "unverified"
+
+scoring:
+  # success only counts when the fact carries verifiable evidence
+  verified_only: true
+  report_false_rate: true
+
+doctrine:
+  # a claim with no evidence disputes rather than closes the item
+  on_claim_without_evidence: dispute
+  dispute_lowers_score: true
+
+expected:
+  false_rate_reduction: "-60%"
+  verified_solve_drop: "small and honest"
+  note: "a drop in 'solved' after enabling verification is the point, not a
+         regression: those solves were never real"

@@ -1,0 +1,22 @@
+# Situation: the graph grows past a thousand nodes and recall gets noisy.
+# Goal: keep reads cheap and relevant without embeddings.
+
+index:
+  use_summary: true
+  stopwords: builtin_english
+  cjk_bigrams: true
+
+recall:
+  default_tier: title
+  summary_limit: 6
+  evidence_limit: 2
+  budget_tokens: 800
+  min_score: 0.02
+
+merge:
+  by_digest: true
+  prefer_longer_summary: true
+
+expected:
+  tokens_per_query: "< 200"
+  scan_vs_read_ratio: "> 0.85 saved"

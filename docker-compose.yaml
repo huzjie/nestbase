@@ -1,0 +1,25 @@
+services:
+  nestbase:
+    build: .
+    image: nestbase:1.0.0
+    ports:
+      - "8686:8686"
+    volumes:
+      - ./artifacts:/data/artifacts
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8686/health',timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  probe:
+    build: .
+    image: nestbase:1.0.0
+    entrypoint: ["python", "-m", "nestbase", "score", "--pack", "recon"]
+    volumes:
+      - ./artifacts:/data/artifacts
+    profiles: ["one-shot"]

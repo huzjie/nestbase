@@ -1,0 +1,10 @@
+# Big window: recycling is dead weight, handovers still matter on retries.
+fleet:
+  context_limit: 260000
+  saturated_ratio: 0.95
+  max_attempts: 3
+  heartbeat_ttl_ms: 120000
+  seed: 20261206
+
+expected:
+  recycles: 0

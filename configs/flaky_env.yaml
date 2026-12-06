@@ -1,0 +1,13 @@
+fleet:
+  context_limit: 7000
+  saturated_ratio: 0.90
+  max_attempts: 3
+  heartbeat_ttl_ms: 45000
+
+faults:
+  kinds: [crash]
+  rate: 0.35
+
+expected:
+  items_lost: 0
+  extra_handovers: ">= crashes"

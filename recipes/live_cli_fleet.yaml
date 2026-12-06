@@ -1,0 +1,28 @@
+# Situation: replacing the scripted brain with a real CLI agent.
+# Goal: same orchestration, real model, every exchange recorded for replay.
+
+launcher:
+  kind: subprocess
+  argv: ["claude", "--print"]
+  prompt_suffix: "\n"
+  timeout_s: 320
+  record_to: artifacts/exchanges.jsonl
+
+replay:
+  kind: scripted
+  from: artifacts/exchanges.jsonl
+  note: "ScriptedLauncher replays the recording byte-for-byte, so an incident
+         can be reproduced offline without the model"
+
+fleet:
+  context_limit: 260000
+  saturated_ratio: 0.92
+  max_sessions: 80
+
+handover:
+  prompt: prompts/handover.md
+  require_fields: 5
+
+expected:
+  same_orchestration_decisions: true
+  replay_fidelity: "identical turns"

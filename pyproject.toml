@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nestbase"
+version = "1.0.0"
+description = "Layered fact-graph substrate for long-horizon agent fleets"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "nestbase contributors"}]
+keywords = ["agents", "multi-agent", "orchestration", "memory", "fact-graph"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.scripts]
+nestbase = "nestbase.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nestbase*"]
+
+[tool.setuptools]
+include-package-data = true

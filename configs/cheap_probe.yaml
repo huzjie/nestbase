@@ -1,0 +1,8 @@
+# Discovery probe: should be safe to run repeatedly, cheaply, and deterministically.
+fleet:
+  context_limit: 260000
+  max_ticks: 20
+  seed: 1
+
+budget:
+  usd_limit: 2.0

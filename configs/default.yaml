@@ -1,0 +1,23 @@
+# Default fleet. Matches configs used for the README numbers.
+fleet:
+  context_limit: 260000
+  saturated_ratio: 0.92
+  max_attempts: 3
+  window_ms: 28800000
+  heartbeat_ttl_ms: 90000
+  max_sessions: 200
+  max_ticks: 400
+  seed: 20261206
+
+tiers:
+  scout:   {in_per_mtok: 0.15, out_per_mtok: 0.60, context_limit: 32000}
+  soldier: {in_per_mtok: 1.00, out_per_mtok: 3.00, context_limit: 260000}
+  general: {in_per_mtok: 8.00, out_per_mtok: 40.0, context_limit: 200000}
+
+graph:
+  merge_by_digest: true
+  index: title_and_summary
+
+bus:
+  mode: pull
+  body_cap: 2000
